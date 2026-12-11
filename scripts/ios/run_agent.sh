@@ -25,6 +25,8 @@ if [ -n "${COLOR_FILTER:-}" ]; then
   A11Y="$A11Y, color filter $COLOR_FILTER (your screenshots show the colors as a person with $COLOR_FILTER sees them: report what can only be told apart by color, not the changed colors themselves)"
 fi
 xcrun simctl location "$UDID" set "$GEO" 2>/dev/null || true
+# video-player-ios-testers: synthetic test clips in Photos before the app starts (no personal media)
+if ls test-media/*.mp4 >/dev/null 2>&1; then xcrun simctl addmedia "$UDID" test-media/*.mp4 && echo "Test media added to Photos" || echo "::warning::could not add test media"; fi
 APP=$(find app -maxdepth 2 -name '*.app' -type d | head -1)
 xcrun simctl install "$UDID" "$APP" || { echo "install failed"; exit 1; }
 # The bundle id inside the app wins: it often differs from the Android package
